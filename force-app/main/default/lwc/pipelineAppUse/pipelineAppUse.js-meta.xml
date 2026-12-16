@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>68.0</apiVersion>
+  <description
+  >Pipeline: shared helper that records who uses Pipeline (opens and minutes in use, desktop and phone apart) for REPORTRA, through ZB_PIPELINE_UsageRecorder. No screen of its own.</description>
+  <isExposed>false</isExposed>
+</LightningComponentBundle>

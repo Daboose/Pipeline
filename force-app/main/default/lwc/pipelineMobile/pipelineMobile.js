@@ -36,8 +36,9 @@ import {
   withSavingScreen
 } from "c/pipelineMobileModel";
 import { formatMoney, suggestYear, quarterIsPast } from "c/pipelineFormat";
+import { startUse } from "c/pipelineAppUse";
 
-const MOBILE_VERSION = "0.43"; // shown at the foot of the screen; raised with each change that goes out
+const MOBILE_VERSION = "0.44"; // shown at the foot of the screen; raised with each change that goes out
 
 const SLIDE_OUT_MS = 540; // a little longer than the slide itself (0.48 s in the style sheet)
 const LOOKUP_MIN = 2; // letters before a search is made, as on the desktop
@@ -140,6 +141,7 @@ export default class PipelineMobile extends LightningElement {
   }
 
   connectedCallback() {
+    this.stopUse = startUse(this.template.host, true); // who uses Pipeline on the phone, for REPORTRA
     this.onViewport = () => {
       this.fit();
       this.settleOuterScroll();
@@ -195,6 +197,7 @@ export default class PipelineMobile extends LightningElement {
   }
 
   disconnectedCallback() {
+    if (this.stopUse) this.stopUse();
     document.removeEventListener("visibilitychange", this.onReturn);
     window.removeEventListener("pageshow", this.onReturn);
     window.removeEventListener("focus", this.onReturn);

@@ -12,6 +12,7 @@ import listCampaigns from "@salesforce/apex/PipelineCampaignController.listCampa
 import getCampaign from "@salesforce/apex/PipelineCampaignController.getCampaign";
 import saveSettings from "@salesforce/apex/PipelineController.saveSettings";
 import listFilters from "@salesforce/apex/PipelineFilterController.listFilters";
+import { startUse } from "c/pipelineAppUse";
 import {
   KINDS,
   splitStages,
@@ -49,7 +50,7 @@ function stableJson(value) {
  * Usages, Surgeries and Chatter, saved filters); 0.10 follows the final mockup: a filter bar with chips and a Change
  * selection panel with Apply, in place of the always-visible Choose Your Data panel.
  */
-const PIPELINE_VERSION = "0.188";
+const PIPELINE_VERSION = "0.189";
 
 /** The colours a person can choose for the headings (Robert, 2026-11-02); the look of each is in pipelineApp.css. */
 const HEAD_COLOURS = [
@@ -268,6 +269,7 @@ export default class PipelineApp extends LightningElement {
   }
 
   connectedCallback() {
+    this.stopUse = startUse(this.template.host, false); // who uses Pipeline, for REPORTRA
     this.onFullScreenChange = () => {
       this.fsOn = !!document.fullscreenElement;
     };
@@ -310,6 +312,7 @@ export default class PipelineApp extends LightningElement {
     }
   }
   disconnectedCallback() {
+    if (this.stopUse) this.stopUse();
     if (this.topObserver) this.topObserver.disconnect();
     this.topObserver = null;
     document.removeEventListener("fullscreenchange", this.onFullScreenChange);
