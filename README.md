@@ -1,5 +1,7 @@
 # Pipeline
 
+What this repo holds: open `repo_guide.html` in a browser.
+
 Salesforce DX project built around the `SalesRisks__c` (Opportunities & Risks) object. Read `CLAUDE.md` first.
 
 - `force-app/` source (empty so far)

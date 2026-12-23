@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pipeline: what this repo holds</title>
+    <style>
+      /* One-page map of this repo: which solutions live here. Same look as the other repo guides. */
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #eef1f6;
+        color: #17233a;
+        font-family:
+          "Avenir Next",
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        font-size: 16px;
+        line-height: 1.55;
+      }
+      header {
+        background: #1a2740;
+        color: #e5edf8;
+        padding: 28px 24px 24px;
+      }
+      header .in,
+      main {
+        max-width: 1000px;
+        margin: 0 auto;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 700;
+      }
+      header p {
+        margin: 6px 0 0;
+        color: #9fb0c8;
+        font-size: 15px;
+      }
+      main {
+        margin: 20px auto 40px;
+        padding: 0 0 10px;
+      }
+      section {
+        background: #fff;
+        border: 1px solid #d8dee9;
+        border-radius: 6px;
+        padding: 6px 26px 18px;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 20px;
+        margin: 18px 0 8px;
+        color: #1a2740;
+      }
+      h3 {
+        font-size: 17px;
+        margin: 0 0 4px;
+        color: #1a2740;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      p {
+        margin: 6px 0;
+      }
+      .card {
+        border: 1px solid #e1e6ef;
+        border-left: 5px solid #6366f1;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin: 12px 0;
+        background: #fbfcfe;
+      }
+      .card.park {
+        border-left-color: #9fb0c8;
+      }
+      .card.side {
+        border-left-color: #0f766e;
+      }
+      .st {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        border-radius: 10px;
+        padding: 2px 9px;
+        color: #fff;
+        background: #16a34a;
+      }
+      .st.parked {
+        background: #9fb0c8;
+      }
+      .st.other {
+        background: #b45309;
+      }
+      .k {
+        font-size: 14px;
+        color: #55647e;
+        margin-top: 6px;
+      }
+      .k b {
+        color: #17233a;
+        font-weight: 600;
+      }
+      code {
+        background: #f1f4f9;
+        border-radius: 4px;
+        padding: 1px 5px;
+        font-size: 13.5px;
+        font-family: ui-monospace, Menlo, monospace;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 14.5px;
+        margin: 8px 0;
+      }
+      th {
+        background: #f1f4f9;
+        color: #55647e;
+        text-align: left;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        padding: 8px 12px;
+        border-bottom: 1px solid #d8dee9;
+      }
+      td {
+        padding: 8px 12px;
+        border-bottom: 1px solid #e6eaf1;
+        vertical-align: top;
+      }
+      a {
+        color: #4f46e5;
+      }
+      .lead {
+        font-size: 17px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="in">
+        <h1>Pipeline: what this repo holds</h1>
+        <p>
+          Salesforce (Opportunities &amp; Risks, sales field) · folder
+          /Users/robertreeves/VSCODE/Pipeline · updated 24 Dec 2026
+        </p>
+      </div>
+    </header>
+    <main>
+      <section>
+        <h2>In one line</h2>
+        <p class="lead">
+          Opportunity management for the sales field, built on the custom object
+          <b>Opportunities &amp; Risks</b> (<code>SalesRisks__c</code>): a
+          desktop manager and rep screen, a phone app, Sales Campaigns, and the
+          ROSA Deal Manager for robotic (ROSA) capital deals.
+        </p>
+        <p>
+          This repo has no SESSION_HANDOVER.md. The current state of play is in
+          the Status section of <a href="CLAUDE.md">CLAUDE.md</a> (read it
+          first; the newest entry is at the top), and the record of every
+          version is
+          <a href="docs/Pipeline_Build_Spec.md">docs/Pipeline_Build_Spec.md</a>.
+        </p>
+      </section>
+
+      <section>
+        <h2>Solutions in this repo</h2>
+
+        <div class="card">
+          <h3>
+            1. Pipeline (desktop)
+            <span class="st">In Prod · 0.189 · 16 Dec 2026</span>
+          </h3>
+          <p>
+            The one-stop-shop screen where managers and reps find, update, roll
+            up and review opportunities, risks and ROSA deals. It shows a team,
+            filters and saved views, a deal panel with Chatter, surgeon usages
+            and myCase bookings, a stage bar, quarter and year, and a Usage Card
+            for the Account page. It also records who uses it, for REPORTRA.
+          </p>
+          <p class="k">
+            <b>Object:</b> <code>SalesRisks__c</code> (Opportunities &amp;
+            Risks, an existing object; this repo adds fields and a validation
+            rule). New shared objects: <code>UserSettings__c</code> (each
+            person's settings), <code>UserFilter__c</code> (saved filters).<br />
+            <b>Screen:</b> Aura app and Visualforce page
+            <code>PipelineApp</code>, LWCs named <code>pipeline...</code>, tab
+            Pipeline Home. Apex <code>Pipeline...Controller</code> classes
+            (bookings, chatter, filters, lookup, surgeon, usage, usage card)
+            with tests.<br />
+            <b>Permission sets:</b> <code>Pipeline_User</code>,
+            <code>Pipeline_Team_Viewer</code>, <code>Pipeline_Usage_Card</code>,
+            <code>Pipeline_Quarter_Rule_Bypass</code>.<br />
+            <b>Docs:</b>
+            <a href="docs/Pipeline_Requirements.md">requirements</a>,
+            <a href="docs/Pipeline_Build_Spec.md">build spec</a>,
+            <a href="docs/Pipeline_PROD_Release_Plan.md">PROD release plan</a>,
+            <a href="docs/Pipeline_Quarter_Year_Design.md">quarter and year</a>,
+            <a href="docs/Pipeline_Settings_Move_Plan.md">settings move</a>,
+            mockups in <code>docs/mockups/archive/</code>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>
+            2. Pipeline Mobile
+            <span class="st">In Prod · 0.44 · 16 Dec 2026</span>
+          </h3>
+          <p>
+            The phone version for reps: opening screens, editing a deal, new
+            deal, usages, Chatter, campaigns and myCase bookings. The desktop
+            screen shows a "Not designed for mobile" message on a phone.
+          </p>
+          <p class="k">
+            <b>Screen:</b> LWC <code>pipelineMobile</code> and its
+            <code>pipelineMobile...</code> parts, Lightning page
+            <code>Pipeline_Mobile</code>, tab Pipeline Mobile, permission set
+            <code>Pipeline_Mobile_User</code>.<br />
+            <b>Docs:</b> the "Pipeline Mobile" sections of the
+            <a href="docs/Pipeline_Build_Spec.md">build spec</a>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>
+            3. Sales Campaign Management
+            <span class="st">In Prod · 0.56 · 28 Nov 2026</span>
+          </h3>
+          <p>
+            Sales Campaigns: lists of surgeons and healthcare facilities
+            (members) and their deals, with a member importer and check screen,
+            sliders, saved column widths, a Maintain mode and ROSA campaigns.
+            Campaigns also show inside the Pipeline deal panel.
+          </p>
+          <p class="k">
+            <b>Objects:</b> <code>Sales_Campaign__c</code>,
+            <code>Sales_Campaign_Member__c</code>,
+            <code>Sales_Campaign_Deal__c</code> with three triggers.<br />
+            <b>Screen:</b> app Pipeline Campaign Management, Visualforce page
+            <code>PipelineCampaigns</code>, LWCs
+            <code>pipelineCampaign...</code>, tab Pipeline Campaigns, permission
+            set <code>Pipeline_Campaign_Manager</code>.<br />
+            <b>Docs:</b>
+            <a href="docs/Pipeline_Campaign_Objects_Proposal.md"
+              >campaign objects proposal</a
+            >, the Campaign Management sections of the
+            <a href="docs/Pipeline_Build_Spec.md">build spec</a>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>
+            4. ROSA Deal Manager
+            <span class="st">In Prod · 0.49 · 28 Nov 2026</span>
+          </h3>
+          <p>
+            Handles ROSA (robotic capital equipment) deals: a checklist that
+            drives the deal's stage, ROSA Deal Surgeons with volumes,
+            credentialing and Q&amp;A from ROSA's own question sets, a price
+            table that works out ROSA Growth $, sharing to the deal lead and
+            sales rep, and a full-window deal screen. Built as the "ROSA
+            Shoulder proof of concept" first.
+          </p>
+          <p class="k">
+            <b>Objects:</b> <code>Robotics__c</code> (ROSA Checklist),
+            <code>Robotics_Surgeons__c</code> (ROSA Surgeons),
+            <code>ROSA_Price__c</code>, <code>ROSA_Question_Set__c</code>,
+            <code>ROSA_Question__c</code>,
+            <code>ROSA_Credentialing_Answer__c</code>.<br />
+            <b>Apex:</b> <code>ROSAAutomation</code> (one class called by the
+            <code>ROSA_...</code> triggers), <code>ROSADealController</code>.
+            <b>Screen:</b> LWCs <code>rosaDeal...</code>, page
+            <code>ROSADeal</code>, Lightning pages
+            <code>ROSA_Deal_Record_Page</code> and others.<br />
+            <b>Permission sets:</b> <code>ROSA_Deal_Management</code>,
+            <code>ROSA_Credentialing_Admin</code>.<br />
+            <b>Docs:</b>
+            <a href="docs/ROSA_Shoulder_POC_Build_Spec.md">POC build spec</a>,
+            <a href="docs/ROSA_Shoulder_POC_Build_Log.md">build log</a>,
+            <a href="docs/ROSA_Deal_Modal_Build_Spec.md"
+              >deal modal build spec</a
+            >,
+            <a href="release/prod/ROSA_POC_PROD_release.md"
+              >PROD release notes</a
+            >.
+          </p>
+        </div>
+
+        <div class="card park">
+          <h3>Parked ideas <span class="st parked">Nothing built</span></h3>
+          <p>
+            Known gaps are listed in the older status section of
+            <a href="CLAUDE.md">CLAUDE.md</a>: the rep and other-manager views
+            and the phone layout were still untried,
+            <code>UnitsCasesPerYear__c</code> is a text field that should be a
+            number, and <code>pipelineSurgeries</code> is unused and could be
+            removed. Status: see handover.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2>Not in this repo (often mixed up)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Thing</th>
+              <th>Where it lives</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                REPORTRA (the usage report that counts Pipeline and Pipeline
+                Mobile users), BOARDRA and ROSTRA
+              </td>
+              <td>COVRA repo: <code>/Users/robertreeves/VSCODE/COVRA</code></td>
+            </tr>
+            <tr>
+              <td>
+                APAC Events (the phone-app reference; its question bank is not
+                used by ROSA)
+              </td>
+              <td>
+                APAC Events repo:
+                <code>/Users/robertreeves/VSCODE/APAC Events</code>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Accruals (ACCRURA) and NPI: design models for Pipeline's screens
+              </td>
+              <td>
+                <code>/Users/robertreeves/VSCODE/Accruals</code> and
+                <code>/Users/robertreeves/VSCODE/NPI</code>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                myCase bookings, booking emails and the myCase Booking Email
+                Follow Tool (Pipeline only reads bookings to show them)
+              </td>
+              <td>
+                myCaseFlowConsolidation repo:
+                <code>/Users/robertreeves/VSCODE/myCaseFlowConsolidation</code>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                Other providers' components (existing ROSA and Opportunities
+                &amp; Risks flows, pages and layouts)
+              </td>
+              <td>Not ours: never changed from here</td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section>
+        <h2>Where things are in the folder</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Path</th>
+              <th>What</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>CLAUDE.md</code></td>
+              <td>
+                Working agreements, design rules and the dated status log. Read
+                first.
+              </td>
+            </tr>
+            <tr>
+              <td><code>docs/</code></td>
+              <td>
+                Requirements, build specs, release plans, runbooks and questions
+                (Markdown)
+              </td>
+            </tr>
+            <tr>
+              <td><code>docs/mockups/</code></td>
+              <td>
+                HTML mockups (open in a browser); older ones in
+                <code>archive/</code>
+              </td>
+            </tr>
+            <tr>
+              <td><code>force-app/main/default/</code></td>
+              <td>
+                The Salesforce metadata: Apex, LWCs, objects, permission sets,
+                pages, tabs
+              </td>
+            </tr>
+            <tr>
+              <td><code>manifest/</code></td>
+              <td>
+                Retrieve and deploy lists (<code>package.xml</code> and the ROSA
+                ones)
+              </td>
+            </tr>
+            <tr>
+              <td><code>release/prod/</code></td>
+              <td>
+                Files prepared for the Gearset PROD releases (Robert releases,
+                never the command line)
+              </td>
+            </tr>
+            <tr>
+              <td><code>scripts/</code></td>
+              <td>
+                Apex scripts, Python helpers (usage clean-up, year backfill,
+                logo build)
+              </td>
+            </tr>
+            <tr>
+              <td><code>brand/</code></td>
+              <td>Pipeline logo and pipe artwork</td>
+            </tr>
+            <tr>
+              <td>Exports folder (outside this repo)</td>
+              <td>
+                Local only, never committed: data backups with names. Sits in
+                <code
+                  >/Users/robertreeves/VSCODE/Opportunities and
+                  Risks/exports/</code
+                >
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+    </main>
+  </body>
+</html>
